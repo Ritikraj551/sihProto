@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/RakshakLogo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- GOOGLE TRANSLATE INIT -->
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+
+    <script>
+      (function hideGoogleTranslateToolbar() {
+        function removeBanner() {
+          // Remove banner iframe if injected
+          const frames = document.querySelectorAll("iframe");
+          frames.forEach((f) => {
+            if (f.src.includes("translate.google.com")) {
+              f.remove();
+            }
+          });
+
+          // Remove banner/balloon divs
+          const bar = document.querySelector(".goog-te-banner");
+          if (bar) bar.remove();
+
+          const balloon = document.querySelector(".goog-te-balloon-frame");
+          if (balloon) balloon.remove();
+
+          // Reset page shift
+          document.documentElement.style.top = "0px";
+          document.body.style.top = "0px";
+        }
+
+        // Run immediately
+        removeBanner();
+
+        // Keep running every 500ms for 30s
+        let tries = 0;
+        const interval = setInterval(() => {
+          removeBanner();
+          tries++;
+          if (tries > 60) clearInterval(interval);
+        }, 500);
+
+        // Observe the entire document
+        const observer = new MutationObserver(removeBanner);
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+        setTimeout(() => observer.disconnect(), 60000);
+      })();
+    </script>
+
+    <title>Rakshak</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Hidden container for Google Translate -->
+    <div
+      id="google_translate_element"
+      style="
+        position: absolute;
+        left: -9999px;
+        top: -9999px;
+        visibility: hidden;
+      "
+    ></div>
+
+    <!-- Cleanup script to remove Google banner -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        function removeGoogleTranslateBar() {
+          const iframe = document.querySelector("iframe.goog-te-banner-frame");
+          if (iframe) iframe.remove();
+
+          const balloon = document.querySelector(".goog-te-balloon-frame");
+          if (balloon) balloon.remove();
+
+          document.documentElement.style.top = "0px";
+          document.body.style.top = "0px";
+        }
+
+        removeGoogleTranslateBar();
+
+        let tries = 0;
+        const interval = setInterval(() => {
+          removeGoogleTranslateBar();
+          tries++;
+          if (tries > 40) clearInterval(interval);
+        }, 500);
+
+        const observer = new MutationObserver(removeGoogleTranslateBar);
+        observer.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+
+        setTimeout(() => observer.disconnect(), 30000);
+      });
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

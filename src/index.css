@@ -1,0 +1,44 @@
+/* src/index.css — Tailwind v4 CSS-first import */
+@import "tailwindcss";
+
+/* small utilities and baseline for the prototype */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* You can still use @apply */
+body {
+  @apply bg-slate-50 text-slate-800;
+}
+
+/* Hide any Google Translate UI injected */
+.goog-te-banner-frame,
+.goog-te-banner,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+.goog-te-gadget,
+.goog-logo-link,
+.goog-te-spinner,
+.goog-te-combo {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+/* force-hide if Google injects anything */
+iframe.goog-te-banner-frame,
+.goog-te-banner,
+.goog-te-balloon-frame,
+.goog-te-menu-frame {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
